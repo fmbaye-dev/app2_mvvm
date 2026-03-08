@@ -19,7 +19,6 @@ class UserViewModel {
     isLoading = true;
     try {
       utilisateurs = await repository.fetchAllUsers();
-      isLoading = false;
     } catch (e) {
       erreur = e.toString();
       isLoading = false;

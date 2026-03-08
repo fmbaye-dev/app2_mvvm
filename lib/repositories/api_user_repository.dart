@@ -3,10 +3,11 @@ import 'dart:convert';
 import 'package:app2_mvvm/dto/user_dto.dart';
 import 'package:app2_mvvm/models/user_model.dart';
 import 'package:app2_mvvm/repositories/user_repository.dart';
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
 class ApiUserRepository implements UserRepository {
-  static const String _baseUrl = 'https://retoolapi.dev/WmgUtY/data';
+  static const String _baseUrl = 'https://jsonplaceholder/typicode.com';
 
   @override
   Future<UserModel> deleteUser(int identifiant) {
@@ -20,7 +21,9 @@ class ApiUserRepository implements UserRepository {
     try {
       final response = await http.get(Uri.parse("$_baseUrl/users"));
       if (response.statusCode == 200) {
-        print(response.body);
+        if (kDebugMode) {
+          print(response.body);
+        }
         //! traitement avec UserDto, UserModel
 
         //! 1. recuperation des resultats en Map<String, dynamic>
@@ -39,9 +42,9 @@ class ApiUserRepository implements UserRepository {
           //!3.2. conversion du DTO en model
           UserModel user = UserModel(
             identifiant: dto.id,
-            nomComplet: dto.fullName,
+            nomComplet: dto.name,
             adresseEmail: dto.email,
-            nomEntreprise: dto.entreprise,
+            nomUtilisateur: dto.username,
           );
 
           //! 3.3. On retourne le user model dans la list

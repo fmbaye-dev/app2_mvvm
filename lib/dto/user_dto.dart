@@ -1,31 +1,31 @@
 class UserDto {
   final int id;
-  final String fullName;
+  final String name;
   final String email;
-  final String entreprise;
+  final String username;
 
   UserDto({
     required this.id,
-    required this.fullName,
+    required this.name,
     required this.email,
-    required this.entreprise,
+    required this.username,
   });
 
   factory UserDto.fromJson(Map<String, dynamic> json) {
     return UserDto(
       id: json['id'] as int,
-      fullName: json['fullName'] as String,
+      name: json['name'] as String,
       email: json['email'] as String,
-      entreprise: json['entreprise'] as String,
+      username: json['username'] as String,
     );
   }
 
   Map<String, dynamic> toJson(UserDto userDto) {
     return {
       'id': userDto.id,
-      'fullName': userDto.fullName,
+      'name': userDto.name,
       'email': userDto.email,
-      'entreprise': userDto.entreprise,
+      'username': userDto.username,
     };
   }
 }

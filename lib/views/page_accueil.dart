@@ -60,7 +60,7 @@ class _PageAccueilState extends State<PageAccueil> {
     );
   }
 
-  Widget _buildBody(context) {
+  Widget _buildBody(BuildContext context) {
     //! 1. chargement en cours, on affiche le chargeur
     if (_uvm.isLoading) {
       return CircularProgressIndicator();
@@ -93,6 +93,7 @@ class _PageAccueilState extends State<PageAccueil> {
             backgroundImage: NetworkImage("https//i.pravatar.cc/160?img=${utilisateur.identifiant}"),
           ),
         );
+        
       },
       separatorBuilder: (context, index) => Divider(height: 3,),
       itemCount: _uvm.utilisateurs.length,

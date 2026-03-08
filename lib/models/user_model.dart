@@ -1,23 +1,23 @@
 class UserModel {
   final int _identifiant;
   String _nomComplet;
+  String _nomUtilisateur;
   String _adresseEmail;
-  String _nomEntreprise;
 
   UserModel({
     required int identifiant,
     required String nomComplet,
     required String adresseEmail,
-    required String nomEntreprise,
+    required String nomUtilisateur,
   }) : _identifiant = identifiant,
        _nomComplet = nomComplet,
        _adresseEmail = adresseEmail,
-       _nomEntreprise = nomEntreprise {
+       _nomUtilisateur = nomUtilisateur {
     //! regles metier
     _validationIdantifiant(_identifiant);
     _validationNomComplet(_nomComplet);
     _validationAdresseEmail(_adresseEmail);
-    _validationNomEntreprise(_nomEntreprise);
+    _validationNomUtilisateur(_nomUtilisateur);
   }
 
   //! regles metier privees
@@ -27,21 +27,21 @@ class UserModel {
     }
   }
 
-  _validationNomComplet(String nomComplet) {
+  void _validationNomComplet(String nomComplet) {
     if (nomComplet.trim().isEmpty) {
       throw Exception("Le nom ne doit pas etre vide");
     }
   }
 
-  _validationAdresseEmail(String adresseEmail) {
+  void _validationAdresseEmail(String adresseEmail) {
     if (adresseEmail.trim().contains("@")) {
       throw Exception("L'adresse email doit contenir un @");
     }
   }
 
-  _validationNomEntreprise(String nomEntreprise) {
-    if (nomEntreprise.trim().isEmpty) {
-      throw Exception("Le nom de l'entreprise ne doit pas etre vide");
+  void _validationNomUtilisateur(String nomUtilisateur) {
+    if (nomUtilisateur.trim().isEmpty) {
+      throw Exception("Le nom d'utilisateur ne doit pas etre vide");
     }
   }
 
@@ -49,7 +49,7 @@ class UserModel {
   int get identifiant => _identifiant;
   String get nomComplet => _nomComplet;
   String get adresseEmail => _adresseEmail;
-  String get nomEntreprise => _nomEntreprise;
+  String get nomUtilisateur => _nomUtilisateur;
 
   //! les methodes metier
   void ChangerNomComplet(String nouveauNomComplet) {
@@ -62,8 +62,8 @@ class UserModel {
     _adresseEmail = nouvelleAdresseEmail;
   }
 
-  void ChangerNomEntreprise(String nouveauNomEntreprise) {
-    _validationNomEntreprise(nouveauNomEntreprise);
-    _nomEntreprise = nouveauNomEntreprise;
+  void ChangerNomUtilisateur(String nouveauNomUtilisateur) {
+    _validationNomUtilisateur(nouveauNomUtilisateur);
+    _nomUtilisateur = nouveauNomUtilisateur;
   }
 }
